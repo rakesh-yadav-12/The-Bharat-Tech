@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}AI Website Generator &amp; Automation Planner | The Bharat Tech{% endblock %}
+{% block content %}
+<div class="container py-4">
+ <h2 class="fw-bold">AI <span class="grad">Generator</span></h2>
+ <p class="text-secondary">Describe your business or process. Requires <code>ANTHROPIC_API_KEY</code> on the server.</p>
+ <div class="card-glow mb-3">
+  <div class="btn-group mb-3"><input type="radio" class="btn-check" name="mode" id="m1" value="website" checked><label class="btn btn-outline-dark" for="m1">Website</label>
+   <input type="radio" class="btn-check" name="mode" id="m2" value="automation"><label class="btn btn-outline-dark" for="m2">Automation plan</label></div>
+  <textarea id="gPrompt" rows="4" class="form-control mb-3" maxlength="1500" placeholder="e.g. A landing page for my Pune bakery with menu, WhatsApp order button and gallery"></textarea>
+  <button id="gBtn" class="btn bt-btn">Generate</button> <span id="gStatus" class="ms-2 text-secondary"></span>
+ </div>
+ <div id="gOut" class="d-none card-glow">
+  <div class="mb-2"><button id="gDl" class="btn btn-sm btn-outline-dark d-none">Download HTML</button></div>
+  <iframe id="gFrame" class="w-100 bg-white rounded d-none" style="height:560px" sandbox></iframe>
+  <pre id="gText" class="d-none" style="white-space:pre-wrap"></pre>
+ </div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const $=id=>document.getElementById(id);
+$('gBtn').onclick=async()=>{
+ const mode=document.querySelector('[name=mode]:checked').value;
+ $('gStatus').textContent='Generating… (up to a minute)'; $('gBtn').disabled=true;
+ try{
+  const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':CSRF},body:JSON.stringify({prompt:$('gPrompt').value,mode})});
+  const j=await r.json(); if(j.error){$('gStatus').textContent=j.error;return}
+  $('gStatus').textContent=''; $('gOut').classList.remove('d-none');
+  const web=j.mode==='website';
+  $('gFrame').classList.toggle('d-none',!web); $('gDl').classList.toggle('d-none',!web); $('gText').classList.toggle('d-none',web);
+  if(web){$('gFrame').srcdoc=j.output; window._html=j.output}else{$('gText').textContent=j.output}
+ }catch(e){$('gStatus').textContent='Network error.'}finally{$('gBtn').disabled=false}
+};
+$('gDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([window._html],{type:'text/html'}));a.download='website.html';a.click()};
+</script>{% endblock %}

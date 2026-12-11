@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard | The Bharat Tech{% endblock %}
+{% block content %}
+<div class="container py-4">
+ <h2 class="fw-bold mb-4">Hello, {{ current_user.name }} 👋</h2>
+ <div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card-glow h-100"><small class="text-secondary">Subscription</small>
+   {% if current_user.subscribed %}<h4 class="text-success"><i class="bi bi-check-circle"></i> Active</h4>
+   {% else %}<h4>₹1 to start</h4><button class="btn bt-btn btn-sm" onclick="startPayment('{{ url_for('subscribe_order') }}','Starter subscription')">Pay ₹1 &amp; Activate</button>{% endif %}</div></div>
+  <div class="col-md-4"><div class="card-glow h-100"><small class="text-secondary">Free websites left</small><h4>{{ slots }} / {{ FREE_SITES }}</h4>
+   <a href="{{ url_for('project_new') }}" class="btn btn-outline-dark btn-sm">New project</a></div></div>
+  <div class="col-md-4"><div class="card-glow h-100"><small class="text-secondary">Maintenance due</small><h4>₹{{ due|sum(attribute='fee_due') }}</h4><small class="text-secondary">Only charged when you profit</small></div></div>
+ </div>
+ {% if due %}<div class="card-glow mb-4"><h5>Maintenance payments due</h5>
+  {% for r in due %}<div class="d-flex justify-content-between align-items-center border-top border-light-subtle py-2"><span>{{ r.project.title }} · {{ r.period }} · profit ₹{{ r.profit }}</span>
+   <button class="btn bt-btn btn-sm" onclick="startPayment('{{ url_for('maintenance_order', rid=r.id) }}','Maintenance {{ r.period }}')">Pay ₹{{ r.fee_due }}</button></div>{% endfor %}</div>{% endif %}
+ <h4 class="mb-3">My Projects</h4>
+ {% for p in projects %}
+ <div class="card-glow mb-3"><div class="d-flex justify-content-between flex-wrap gap-2">
+  <div><a class="h5 text-decoration-none" href="{{ url_for('project_detail', pid=p.id) }}">{{ p.title }}</a>
+   <div class="small text-secondary">{{ p.service }} · {{ p.created_at.strftime('%d %b %Y') }} {% if p.is_free %}<span class="badge bg-success">FREE</span>{% endif %}</div></div>
+  <span class="badge bg-warning text-dark align-self-start">{{ p.status }}</span></div>
+  <div class="progress mt-3" style="height:8px"><div class="progress-bar" style="width:{{ p.progress }}%"></div></div><small class="text-secondary">{{ p.progress }}% complete</small></div>
+ {% else %}<p class="text-secondary">No projects yet. <a href="{{ url_for('project_new') }}">Request your first free website</a>.</p>{% endfor %}
+ <h4 class="mt-4 mb-3">Payment Records</h4>
+ <div class="table-responsive"><table class="table table-hover table-sm align-middle"><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Payment ID</th></tr></thead><tbody>
+ {% for x in pays %}<tr><td>{{ x.created_at.strftime('%d %b %Y') }}</td><td>{{ x.kind }}</td><td>₹{{ '%.0f'|format(x.amount/100) }}</td><td class="small">{{ x.razorpay_payment_id }}</td></tr>{% else %}<tr><td colspan="4" class="text-secondary">No payments yet.</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="https://checkout.razorpay.com/v1/checkout.js"></script>{% endblock %}

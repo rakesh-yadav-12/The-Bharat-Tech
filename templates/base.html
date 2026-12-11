@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}The Bharat Tech | Website Development, AI &amp; Automation in India{% endblock %}</title>
+<meta name="description" content="{% block desc %}The Bharat Tech builds websites, AI solutions and business automation. First 2 websites FREE, ₹1 to start, maintenance only after you earn profit.{% endblock %}">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">
+<meta property="og:title" content="The Bharat Tech - Your Ideas. Our Technology. Shared Success.">
+<meta property="og:description" content="First 2 websites FREE. Pay maintenance only when you profit.">
+<meta property="og:type" content="website"><meta property="og:image" content="{{ SITE_URL }}{{ url_for('static', filename='img/logo.png') }}">
+<meta name="theme-color" content="#0a2a6b">
+<link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"The Bharat Tech","url":"{{ SITE_URL }}","logo":"{{ SITE_URL }}{{ url_for('static', filename='img/logo.png') }}","slogan":"Your Ideas. Our Technology. Shared Success.","parentOrganization":{"@type":"Organization","name":"The Bharat Nexus"},"contactPoint":{"@type":"ContactPoint","telephone":"+{{ WA_NUMBER }}","contactType":"customer support"}}</script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+{% block head %}{% endblock %}
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bt-nav fixed-top">
+ <div class="container">
+  <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+   <img src="{{ url_for('static', filename='img/logo.png') }}" alt="The Bharat Tech logo" height="46"></a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="nv">
+   <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#model">Our Model</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('services') }}">Services</a></li>
+    <li class="nav-item"><a class="nav-link" href="{{ url_for('generator') }}">AI Tools</a></li>
+    {% if current_user.is_authenticated %}
+     {% if current_user.is_admin %}<li class="nav-item"><a class="nav-link" href="{{ url_for('admin') }}">Admin</a></li>{% endif %}
+     <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+     <li class="nav-item"><a class="btn btn-sm btn-outline-dark ms-lg-2" href="{{ url_for('logout') }}">Logout</a></li>
+    {% else %}
+     <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+     <li class="nav-item"><a class="btn btn-sm bt-btn ms-lg-2" href="{{ url_for('register') }}">Start Free</a></li>
+    {% endif %}
+   </ul>
+  </div>
+ </div>
+</nav>
+<main style="padding-top:76px">
+ <div class="container">{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}
+  <div class="alert alert-{{ c }} alert-dismissible fade show mt-3" role="alert">{{ m }}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% endwith %}</div>
+ {% block content %}{% endblock %}
+</main>
+<footer class="bt-footer mt-5">
+ <div class="container">
+  <div class="row gy-4">
+   <div class="col-12 col-md-6 col-lg-3">
+    <div class="ft-brand"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="The Bharat Tech"></div>
+    <p class="ft-tag">Your Ideas. Our Technology. Shared Success.</p>
+    <p class="ft-text">Websites, AI solutions and business automation. First {{ FREE_SITES }} websites free, ₹1 to start, maintenance only after profit.</p>
+   </div>
+   <div class="col-6 col-md-3 col-lg-2">
+    <h6 class="ft-h">Quick Links</h6>
+    <ul class="ft-links">
+     <li><a href="{{ url_for('index') }}">Home</a></li>
+     <li><a href="{{ url_for('index') }}#model">Our Model</a></li>
+     <li><a href="{{ url_for('services') }}">Services</a></li>
+     <li><a href="{{ url_for('generator') }}">AI Tools</a></li>
+     <li><a href="{{ url_for('login') }}">Login / Register</a></li>
+    </ul>
+   </div>
+   <div class="col-6 col-md-3 col-lg-2">
+    <h6 class="ft-h">Services</h6>
+    <ul class="ft-links">
+     <li><a href="{{ url_for('services') }}">Web Development</a></li>
+     <li><a href="{{ url_for('services') }}">Software Development</a></li>
+     <li><a href="{{ url_for('services') }}">E-Commerce</a></li>
+     <li><a href="{{ url_for('services') }}">Automation</a></li>
+     <li><a href="{{ url_for('services') }}">AI &amp; ML Solutions</a></li>
+     <li><a href="{{ url_for('services') }}">Internal Business Tools</a></li>
+     <li><a href="https://wa.me/{{ WA_NUMBER }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a></li>
+    </ul>
+   </div>
+   <div class="col-12 col-md-6 col-lg-3">
+    <h6 class="ft-h">Our Group</h6>
+    <p class="ft-text mb-2">The Bharat Tech is a company of The Bharat Nexus.</p>
+    <div class="ft-group">
+     <div class="ft-co" title="The Bharat Nexus"><span class="tile"><img src="{{ url_for('static', filename='img/ft-nexus.png') }}" alt="The Bharat Nexus"></span><small>Parent</small>
+      <span class="ft-pop"><img src="{{ url_for('static', filename='img/logo-nexus.png') }}" alt="" width="270"></span></div>
+     <a class="ft-co" href="{{ url_for('index') }}" title="The Bharat Tech"><span class="tile"><img src="{{ url_for('static', filename='img/ft-tech.png') }}" alt="The Bharat Tech"></span><small>Tech</small>
+      <span class="ft-pop"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="" width="270"></span></a>
+     <a class="ft-co" href="https://the-bharat-steel.onrender.com/" target="_blank" rel="noopener noreferrer" title="Visit The Bharat Steel website"><span class="tile"><img src="{{ url_for('static', filename='img/ft-steel.png') }}" alt="The Bharat Steel"></span><small>Steel <i class="bi bi-box-arrow-up-right"></i></small>
+      <span class="ft-pop"><img src="{{ url_for('static', filename='img/logo-steel-hd.png') }}" alt="" width="270"></span></a>
+    </div>
+   </div>
+   <div class="col-12 col-md-6 col-lg-2">
+    <h6 class="ft-h">Developer</h6>
+    <p class="ft-text mb-1">Developed by</p>
+    <p class="mb-1"><span class="dev-name">Rakesh Yadav</span></p>
+    <p class="ft-role mb-3">Full Stack Developer</p>
+    <div class="dev-icons">
+     <a class="dev-ic ic-in" href="https://www.linkedin.com/in/rakesh-yadav-646363329/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+     <a class="dev-ic ic-gh" href="https://github.com/rakesh-yadav-12/full-stack-development-" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="bi bi-github"></i></a>
+     <a class="dev-ic ic-web" href="https://rakesh-yadav-full-stack-developer.onrender.com/register" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" title="Portfolio"><i class="bi bi-globe2"></i></a>
+     <a class="dev-ic ic-mail" href="mailto:ry257365@gmail.com" aria-label="Email" title="ry257365@gmail.com"><i class="bi bi-envelope-fill"></i></a>
+     <a class="dev-ic ic-call" href="tel:+919930988307" aria-label="Call" title="+91 99309 88307"><i class="bi bi-telephone-fill"></i></a>
+    </div>
+   </div>
+  </div>
+  <div class="ft-bottom">
+   <div class="ft-copy">© {{ now.year }} The Bharat Tech · a company of The Bharat Nexus. All rights reserved.</div>
+  </div>
+ </div>
+</footer>
+
+
+
+<div class="fab-stack">
+ <a class="fab fab-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"
+    href="https://wa.me/{{ WA_NUMBER }}?text={{ 'Hi The Bharat Tech, I want to know more about your services.'|urlencode }}"><i class="bi bi-whatsapp"></i></a>
+ <button id="chatBtn" class="fab fab-bot" aria-label="Open AI chat" title="Ask our AI assistant"><i class="bi bi-robot"></i></button>
+</div>
+<div id="chatBox" class="chat-box d-none">
+ <div class="chat-head"><b>Bharat Tech AI</b><button id="chatClose" class="btn-close" aria-label="Close"></button></div>
+ <div id="chatLog" class="chat-log"><div class="msg bot">Namaste! 🙏 Ask me about our services or the free-website offer.</div></div>
+ <div class="chat-in"><input id="chatInput" class="form-control" placeholder="Type your question…" maxlength="500"><button id="chatSend" class="btn bt-btn"><i class="bi bi-send"></i></button></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

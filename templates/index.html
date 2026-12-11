@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+ <div class="orb o1"></div><div class="orb o2"></div><div class="grid-bg"></div>
+ <div class="container position-relative text-center py-5">
+  <img src="{{ url_for('static', filename='img/logo.png') }}" alt="The Bharat Tech" class="hero-logo float">
+  <h1 class="display-3 fw-bold mt-3">Build Your Business Online.<br><span class="grad">Pay Only When You Profit.</span></h1>
+  <p class="lead tagline mx-auto">Your Ideas. Our Technology. Shared Success.</p>
+  <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+   <a href="{{ url_for('register') }}" class="btn btn-lg bt-btn">Get Your Free Website</a>
+   <a href="{{ url_for('generator') }}" class="btn btn-lg btn-outline-dark">Try AI Generator</a>
+  </div>
+  <div class="row g-3 mt-5 justify-content-center">
+   <div class="col-6 col-md-3"><div class="stat reveal"><b>{{ FREE_SITES }}</b><span>Websites FREE</span></div></div>
+   <div class="col-6 col-md-3"><div class="stat reveal"><b>₹1</b><span>To Get Started</span></div></div>
+   <div class="col-6 col-md-3"><div class="stat reveal"><b>₹0</b><span>If No Profit</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="model" class="container py-5">
+ <h2 class="text-center fw-bold mb-2">A Model Built on <span class="grad">Shared Success</span></h2>
+ <p class="text-center text-secondary mb-5">We only win when you win. Simple, transparent, risk-free.</p>
+ <div class="row g-4">
+  {% for ic, t, d in [('bi-gift','First 2 Websites FREE','Your first '~FREE_SITES~' customer websites are built completely free - no development charges.'),
+   ('bi-currency-rupee','₹1 to Get Started','Activate your account with a ₹1 subscription via Razorpay. That\'s all it takes.'),
+   ('bi-graph-up-arrow','Profit-Based Maintenance','Once your project earns profit, you pay a small monthly maintenance fee (₹'~MAINT_FEE~', never more than your profit).'),
+   ('bi-shield-check','No Profit = No Fee','If your project does not earn profit, you pay zero maintenance. Zero risk for you.')] %}
+  <div class="col-md-6 col-lg-3"><div class="card-glow h-100 reveal"><i class="bi {{ ic }} big-ic"></i><h5>{{ t }}</h5><p class="text-secondary mb-0">{{ d }}</p></div></div>
+  {% endfor %}
+ </div>
+ <div class="banner mt-5 reveal"><i class="bi bi-patch-check-fill"></i> <b>Our promise:</b> If you don't earn profit, you don't pay maintenance. Period.</div>
+</section>
+
+<section class="container py-5">
+ <h2 class="text-center fw-bold mb-5">Our <span class="grad">Services</span></h2>
+ {% include "_service_cards.html" %}
+</section>
+
+<section class="container py-5">
+ <div class="card-glow text-center p-5 reveal">
+  <h2 class="fw-bold">AI Website Generator &amp; Automation Planner</h2>
+  <p class="text-secondary">Describe your business and get a ready website draft or an automation plan in seconds.</p>
+  <a href="{{ url_for('generator') }}" class="btn bt-btn btn-lg">Try It Now</a>
+ </div>
+</section>
+
+<section class="container py-5" style="max-width:800px">
+ <h2 class="text-center fw-bold mb-4">FAQ</h2>
+ <div class="accordion accordion-flush bt-acc" id="faq">
+ {% for q, a in [('Are the first 2 websites really free?','Yes. Your first '~FREE_SITES~' websites carry no development charges. You only pay ₹1 to activate your subscription.'),
+  ('When do I pay maintenance?','Only after your project reports a profit. Each month you report revenue and expenses; if profit is zero or negative, the fee is ₹0.'),
+  ('How much is the maintenance fee?','A small flat fee (₹'~MAINT_FEE~'/month by default) that is never higher than that month\'s profit.'),
+  ('Which payment methods work?','All methods supported by Razorpay: UPI, cards, netbanking and wallets.')] %}
+  <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed fs-6" data-bs-toggle="collapse" data-bs-target="#f{{ loop.index }}">{{ q }}</button></h3>
+  <div id="f{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body text-secondary">{{ a }}</div></div></div>
+ {% endfor %}
+ </div>
+</section>
+{% endblock %}
